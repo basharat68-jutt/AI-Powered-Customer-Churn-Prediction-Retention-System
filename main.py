@@ -1,10 +1,11 @@
 import pandas as pd
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 import pydantic
 from pydantic import BaseModel, Field
 import joblib
 from typing import Annotated, Literal
 from pathlib import Path
+import traceback
 
 BASE_DIR = Path(__file__).resolve().parent
 
@@ -46,9 +47,9 @@ class PredictionResponse(BaseModel):
 
 @app.post('/predict')
 def predict(data:customer):
-    input_df = pd.DataFrame([data.model_dump()
-    ])
-    input_df = input_df[feature_cols]
-
-    prediction = model.predict(input_df)[0]
-    return PredictionResponse(churn=int(prediction))
+    try:
+        input_df = pd.DataFrame([data.model_dump()])[feature_cols]
+        prediction = model.predict(input_df)[0]
+        return PredictionResponse(churn=int(prediction))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=traceback.format_exc())
