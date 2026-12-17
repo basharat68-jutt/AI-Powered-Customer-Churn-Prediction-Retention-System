@@ -104,7 +104,7 @@ elif page == 'Dashboard':
 
 # Predict
 elif page == 'Predict':
-    API_URL = 'http://127.0.0.1:8000/predict'
+    API_URL = 'https://ai-customer-churn-project-basharat.vercel.app/predict'
 
     st.title('Customer Churn Prediction')
     st.markdown('Enter Your Details Below')
